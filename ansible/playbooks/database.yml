@@ -1,0 +1,12 @@
+---
+# Database Playbook
+# Placeholder for database server configuration
+
+- name: Configure Database Servers
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Placeholder — Database configuration
+      debug:
+        msg: "Database configuration will be implemented based on requirements"

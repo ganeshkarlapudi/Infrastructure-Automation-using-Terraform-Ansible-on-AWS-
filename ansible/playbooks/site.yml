@@ -1,0 +1,9 @@
+---
+# Site Playbook — Main entry point
+# Imports all role-based playbooks
+
+- name: Configure Web Servers
+  import_playbook: webserver.yml
+
+- name: Configure Database Servers
+  import_playbook: database.yml

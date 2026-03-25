@@ -1,0 +1,23 @@
+---
+# Web Server Playbook
+# Configures Nginx on app servers
+
+- name: Configure Web Servers
+  hosts: all
+  become: yes
+
+  roles:
+    - common
+    - nginx
+    - app
+
+  handlers:
+    - name: restart nginx
+      service:
+        name: nginx
+        state: restarted
+
+    - name: reload nginx
+      service:
+        name: nginx
+        state: reloaded

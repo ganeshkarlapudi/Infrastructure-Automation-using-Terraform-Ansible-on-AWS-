@@ -1,0 +1,6 @@
+---
+# Nginx Role — Default Variables
+
+nginx_listen_port: 80
+server_name: "_"
+document_root: "/usr/share/nginx/html"

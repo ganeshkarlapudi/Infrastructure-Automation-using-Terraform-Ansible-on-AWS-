@@ -1,0 +1,39 @@
+---
+# App Role — Deploy application code
+
+- name: Create application directory
+  file:
+    path: /opt/app
+    state: directory
+    owner: nginx
+    group: nginx
+    mode: "0755"
+
+- name: Deploy sample application index page
+  copy:
+    content: |
+      <!DOCTYPE html>
+      <html>
+      <head>
+          <title>Project 8 — Multi-Tier AWS Infrastructure</title>
+          <style>
+              body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #1a1a2e; color: #eaeaea; }
+              h1 { color: #e94560; }
+              .info { background: #16213e; padding: 20px; border-radius: 10px; display: inline-block; margin-top: 20px; }
+          </style>
+      </head>
+      <body>
+          <h1>🚀 Production Multi-Tier Infrastructure</h1>
+          <p>Deployed with <strong>Terraform</strong> + <strong>Ansible</strong></p>
+          <div class="info">
+              <p><strong>Instance:</strong> {{ ansible_hostname }}</p>
+              <p><strong>IP:</strong> {{ ansible_default_ipv4.address }}</p>
+              <p><strong>Region:</strong> us-east-1</p>
+          </div>
+      </body>
+      </html>
+    dest: /usr/share/nginx/html/index.html
+    owner: nginx
+    group: nginx
+    mode: "0644"
+  notify: reload nginx
